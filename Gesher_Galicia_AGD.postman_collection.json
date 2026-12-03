@@ -1,0 +1,507 @@
+{
+ "info": {
+  "name": "Gesher Galicia - All Galicia Database (unofficial JSON API)",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "The JSON endpoints behind Gesher Galicia's All Galicia Database (app.geshergalicia.org/agd): Jewish and other vital records, censuses, tax and land records from former Galicia (today southern Poland and western Ukraine), indexed from Polish and Ukrainian archives (e.g. TsDIAL Lviv fond 701). Undocumented and unofficial: found in the site's own front end, December 2026. No key.\n\nRESULTS: data[] records, each with properties[] (slug/value pairs: GivenName, Surname, FatherGivenName, MotherGivenName, DateOfBirth, DateOfDeath, AgeAtDeath, HouseNumber, TownOfResidence, RecordNumber, Sprava, Scan...), archival_unit (fond/file/name_display, e.g. 'Births 1857-1876'), locality, agd_index; plus meta (current_page, last_page, total) and the filter lists.\n\nSEARCH PARAMETERS (all optional except one name or keyword): surname, given_name, phonetic (true = Daitch-Mokotoff-style sound-alike; false = exact), locality_id (from /localities; e.g. 178 = Bolechów), from_year, to_year, year_sort, record_tag_id, record_repository_id, agd_index_id, archival_unit_id, distance_km, keyword, street_address, added_since, page_size (site default 15; 100 works), page_number.\n\nRATE LIMIT: the server answers 429 'Too Many Attempts' if you go fast. Wait 2-3 s between pages and 15 s after a 429.\n\nScan numbers in results map to archive film images (e.g. Bolechów deaths 1860-76 = FamilySearch DGS 7761764, image = scan + 247).\n\nPlease support Gesher Galicia (membership) and follow its terms of use."
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "https://app.geshergalicia.org"
+  },
+  {
+   "key": "surname",
+   "value": "Hausman"
+  },
+  {
+   "key": "given_name",
+   "value": "Baruch"
+  },
+  {
+   "key": "phonetic",
+   "value": "false"
+  },
+  {
+   "key": "locality_id",
+   "value": "178"
+  },
+  {
+   "key": "from_year",
+   "value": "1857"
+  },
+  {
+   "key": "to_year",
+   "value": "1876"
+  },
+  {
+   "key": "page_size",
+   "value": "100"
+  },
+  {
+   "key": "page_number",
+   "value": "1"
+  },
+  {
+   "key": "keyword",
+   "value": "Einig"
+  }
+ ],
+ "item": [
+  {
+   "name": "1 Search records",
+   "item": [
+    {
+     "name": "Surname search",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/search?surname={{surname}}&phonetic={{phonetic}}&page_size={{page_size}}&page_number={{page_number}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "search"
+       ],
+       "query": [
+        {
+         "key": "surname",
+         "value": "{{surname}}"
+        },
+        {
+         "key": "phonetic",
+         "value": "{{phonetic}}"
+        },
+        {
+         "key": "page_size",
+         "value": "{{page_size}}"
+        },
+        {
+         "key": "page_number",
+         "value": "{{page_number}}"
+        }
+       ]
+      },
+      "description": "All record sets. Tested 2 Dec 2026 (Hausman, Einig, Henig)."
+     }
+    },
+    {
+     "name": "Surname + town + years",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/search?surname={{surname}}&phonetic={{phonetic}}&locality_id={{locality_id}}&from_year={{from_year}}&to_year={{to_year}}&page_size={{page_size}}&page_number={{page_number}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "search"
+       ],
+       "query": [
+        {
+         "key": "surname",
+         "value": "{{surname}}"
+        },
+        {
+         "key": "phonetic",
+         "value": "{{phonetic}}"
+        },
+        {
+         "key": "locality_id",
+         "value": "{{locality_id}}"
+        },
+        {
+         "key": "from_year",
+         "value": "{{from_year}}"
+        },
+        {
+         "key": "to_year",
+         "value": "{{to_year}}"
+        },
+        {
+         "key": "page_size",
+         "value": "{{page_size}}"
+        },
+        {
+         "key": "page_number",
+         "value": "{{page_number}}"
+        }
+       ]
+      },
+      "description": "Tested 3 Dec 2026: Hausman, Bolechów (178), 1857-1876, page_size 50 = 2 pages."
+     }
+    },
+    {
+     "name": "Given name + surname",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/search?surname={{surname}}&given_name={{given_name}}&phonetic={{phonetic}}&page_size={{page_size}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "search"
+       ],
+       "query": [
+        {
+         "key": "surname",
+         "value": "{{surname}}"
+        },
+        {
+         "key": "given_name",
+         "value": "{{given_name}}"
+        },
+        {
+         "key": "phonetic",
+         "value": "{{phonetic}}"
+        },
+        {
+         "key": "page_size",
+         "value": "{{page_size}}"
+        }
+       ]
+      },
+      "description": "Child's given name; parents' names are in each record's properties."
+     }
+    },
+    {
+     "name": "Keyword search",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/search?keyword={{keyword}}&page_size={{page_size}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "search"
+       ],
+       "query": [
+        {
+         "key": "keyword",
+         "value": "{{keyword}}"
+        },
+        {
+         "key": "page_size",
+         "value": "{{page_size}}"
+        }
+       ]
+      },
+      "description": "Free-text keyword (from the site's parameter list). Tested 3 Dec 2026: keyword=Einig returned 0 rows, so it does not search surnames; use it for other text fields."
+     }
+    }
+   ]
+  },
+  {
+   "name": "2 Filter lists (ids for searches)",
+   "item": [
+    {
+     "name": "Localities",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/localities",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "localities"
+       ],
+       "query": []
+      },
+      "description": "244 towns with id and name_display (e.g. 178 Bolechów (Bolekhiv), Ukraine). Tested."
+     }
+    },
+    {
+     "name": "Record tags",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/record-tags",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "record-tags"
+       ],
+       "query": []
+      },
+      "description": "Record categories (vital records, censuses...) with ids for record_tag_id. Tested."
+     }
+    },
+    {
+     "name": "Record repositories",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/record-repositories",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "record-repositories"
+       ],
+       "query": []
+      },
+      "description": "36 archives (ids for record_repository_id). Tested."
+     }
+    },
+    {
+     "name": "Database contents (record sets)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/database-contents",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "database-contents"
+       ],
+       "query": []
+      },
+      "description": "All indexed record sets with agd_index_id, grouped. Tested (large, ~100 KB)."
+     }
+    },
+    {
+     "name": "Recent uploads",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/recent-uploads",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "recent-uploads"
+       ],
+       "query": []
+      },
+      "description": "Newly added record sets. Tested."
+     }
+    },
+    {
+     "name": "Stats",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/stats",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "stats"
+       ],
+       "query": []
+      },
+      "description": "Database totals. Tested."
+     }
+    }
+   ]
+  },
+  {
+   "name": "3 Partner databases (same surname)",
+   "item": [
+    {
+     "name": "JewishGen counts",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/get-jewishgen?surname={{surname}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "get-jewishgen"
+       ],
+       "query": [
+        {
+         "key": "surname",
+         "value": "{{surname}}"
+        }
+       ]
+      },
+      "description": "Matching JewishGen datasets and counts with links. Tested (Einig: 238 records, 24 datasets)."
+     }
+    },
+    {
+     "name": "JRI-Poland counts",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/get-jri?surname={{surname}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "get-jri"
+       ],
+       "query": [
+        {
+         "key": "surname",
+         "value": "{{surname}}"
+        }
+       ]
+      },
+      "description": "JRI-Poland matches by gubernia with links. Tested (Einig: 819)."
+     }
+    },
+    {
+     "name": "IGRA (Israel Genealogy Research Association) counts",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{base}}/api/agd/get-igra?surname={{surname}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "api",
+        "agd",
+        "get-igra"
+       ],
+       "query": [
+        {
+         "key": "surname",
+         "value": "{{surname}}"
+        }
+       ]
+      },
+      "description": "IGRA All Israel Database categories and a results URL. Tested (Einig: 907)."
+     }
+    }
+   ]
+  },
+  {
+   "name": "4 Website",
+   "item": [
+    {
+     "name": "AGD search page",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{base}}/agd/?surname={{surname}}",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "agd",
+        ""
+       ],
+       "query": [
+        {
+         "key": "surname",
+         "value": "{{surname}}"
+        }
+       ]
+      },
+      "description": "Human view."
+     }
+    }
+   ]
+  }
+ ]
+}
